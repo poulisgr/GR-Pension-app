@@ -244,11 +244,11 @@ def supplementary_pension(s_ep, yrs_A, yrs_B, Y, accrual_A=0.0045, c_rate_B=0.06
 
 
 if __name__ == "__main__":
-    # sanity: default web scenario (T0=35, <s>=3000, sf=1000, N=5, A=300, abroad=0)
+    # sanity: default web scenario (T0=29.5, <s>=6200, sf=1300, N=6, A=300, abroad=9)
     Y = age_between("05/10/1964", "1/1/28")
-    npd = national_pension(35, Y, 0, 0, 0)
-    r = scenario(35, 3000, 1000, 5, npd["E"], 300, P=0.0)
+    npd = national_pension(29.5, Y, 0, 0, 0)
+    r = scenario(29.5, 6200, 1300, 6, npd["E"], 300, P=0.0)
     disc, grow = disc_growth("real", 0.02)
-    S, B, K = sigma(r["dm_net"], 1000, 5, 20, disc, grow, 0.20, 0.02)
+    S, B, K = sigma(r["dm_net"], 1300, 6, 20, disc, grow, 0.20, 0.02)
     print(f"Y={Y:.2f}  E={npd['E']:.1f}  m={r['m']:.1f}  m'={r['mp']:.1f}  "
           f"dm_net={r['dm_net']:.2f}  Σ(L20)={S:.1f}")

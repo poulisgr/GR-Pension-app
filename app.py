@@ -32,9 +32,9 @@ section[data-testid="stSidebar"] input[aria-label="A — επικουρική (�
 }
 </style>
 """, unsafe_allow_html=True)
-st.session_state.setdefault("s_box", 3000.0)
-st.session_state.setdefault("s_ep_box", 3000.0)   # επικ. earnings base
-st.session_state.setdefault("yrs_A_box", 0.0)     # 0 = use date-derived split
+st.session_state.setdefault("s_box", 6288.0)
+st.session_state.setdefault("s_ep_box", 6288.0)   # επικ. earnings base
+st.session_state.setdefault("yrs_A_box", 9.0)     # 0 = use date-derived split
 
 
 # ----------------------------------------------------------------------------
@@ -44,21 +44,21 @@ def sidebar_inputs():
     sb = st.sidebar
     sb.title("INPUTS")
     sb.subheader("Retirement")
-    T0 = sb.number_input("T0 — years as employee", value=35.0, step=1.0)
+    T0 = sb.number_input("T0 — years as employee", value=29.5, step=1.0)
     D = sb.text_input("D — pension start date (d/m/y)", "1/1/28")
     BD = sb.text_input("BD — birthday (d/m/y)", "05/10/1964")
 
     s = sb.number_input("⟨s⟩ — avg salary (€/mo)", step=50.0, key="s_box")
     sb.subheader("Προσομείωση εξαγοράς πλασματικών ετών")
-    sf = sb.number_input("sf — buy-out salary (€/mo)", value=1000.0, step=50.0)
-    N = sb.slider("N — πλασματικά έτη (bought)", 0, pc.MAX_N, 5)
+    sf = sb.number_input("sf — buy-out salary (€/mo)", value=1200.0, step=50.0)
+    N = sb.slider("N — πλασματικά έτη (bought)", 0, pc.MAX_N, 6)
     L = sb.slider("L — life expectancy beyond D (yrs)", 0, 25, 20)
-    i = sb.number_input("i — inflation / discount (%)", value=2.0, step=0.25,
+    i = sb.number_input("i — inflation / discount (%)", value=4.0, step=0.25,
                         format="%.2f") / 100.0
     dsf = sb.number_input("Δsf — step for sf-curve family (€)", value=200.0, step=50.0)
 
     sb.subheader("Επικουρική (A)")
-    compute_epik = sb.checkbox("Compute A (Τμήμα Α + Β)  —  else manual", value=False)
+    compute_epik = sb.checkbox("Compute A (Τμήμα Α + Β)  —  else manual", value=True)
     A = ep = None
     if compute_epik:
         auto_rante = sb.checkbox("Auto ράντα from official table (by age)", value=True)
@@ -81,7 +81,7 @@ def sidebar_inputs():
             penalty_A=sb.checkbox("early-retirement penalty on Τμήμα Α (1/200·mo, ≤5y)",
                                   value=True),
             epik_exagora=sb.checkbox("εξαγορά πλασματικών για επικουρική (+N στο Τμήμα Α)",
-                                     value=False),
+                                     value=True),
             epik_rate=sb.number_input("επικ. εξαγορά rate (%)", value=6.0,
                                       step=0.5, format="%.2f") / 100.0,
         )
@@ -89,9 +89,9 @@ def sidebar_inputs():
         A = sb.number_input("A — επικουρική (€/mo)", value=300.0, step=50.0)
 
     sb.subheader("Abroad")
-    X = float(sb.slider("X — total years abroad", 0, 25, 0))
-    EU = float(sb.slider("EU — thereof pensionable in EU", 0, 25, 0))
-    NEU = float(sb.slider("NEU — thereof pensionable non-EU", 0, 25, 0))
+    X = float(sb.slider("X — total years abroad", 0, 25, 9))
+    EU = float(sb.slider("EU — thereof pensionable in EU", 0, 25, 2))
+    NEU = float(sb.slider("NEU — thereof pensionable non-EU", 0, 25, 3))
     eu_counts = sb.checkbox("EU years count as GR residence", True)
     totalize = sb.checkbox("Apply abroad totalization (EU+NEU → λ, pro-rata)", True)
 
